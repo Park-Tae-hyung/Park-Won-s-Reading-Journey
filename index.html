@@ -83,6 +83,7 @@ input,textarea,select{font-family:var(--body);color:var(--ink)}
 nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
 nav.tabs .btn{font-size:16px;padding:9px 14px}
 nav.tabs .btn[aria-current="page"]{--c:#fff;--cd:var(--gold-d);outline:3px solid var(--gold)}
+nav.tabs .btn[aria-current="page"]{color:var(--ink)}
 
 main{max-width:1240px;margin:0 auto;padding:22px 18px 80px}
 .view-title{font-family:var(--display);font-size:clamp(28px,4vw,42px);margin:4px 0 4px;color:var(--ink)}
@@ -434,6 +435,58 @@ button.qchip:hover{background:var(--purple);color:#fff}
 .account-panel{margin:24px 0 0}
 .account-panel h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
+/* ---------- v5: admin & feedback ---------- */
+.mail-btn{position:relative;border:0;border-radius:10px;background:#3B2410;font-size:22px;padding:4px 10px;box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
+.mail-badge{position:absolute;right:-6px;top:-6px;background:var(--cape);color:#fff;font-family:var(--display);font-size:13px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;border:2px solid #fff;animation:bump 1s infinite}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ad-card{text-align:left;font-family:var(--body);background:#fff;border:4px solid var(--ink);border-radius:16px;padding:16px;box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.ad-card:hover{transform:translateY(-4px)}
+.ad-card b{font-family:var(--display);font-size:24px;font-weight:400}
+.ad-card small{color:var(--ink-soft)}
+.ad-ava{width:54px;height:54px;border-radius:14px;background:var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:20px;border:3px solid var(--ink)}
+.ad-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0;text-align:center;font-size:12px;color:var(--ink-soft)}
+.ad-stats b{display:block;font-size:22px;color:var(--cape)}
+.ad-pend{margin-bottom:20px}
+.ad-two{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.ad-notes{display:grid;gap:10px}
+.ad-note{display:flex;gap:12px;align-items:center;text-align:left;font-family:var(--body);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;box-shadow:0 4px 0 var(--ink)}
+.ad-note img{width:52px;height:70px;object-fit:cover;border-radius:4px}
+.ad-note b{font-family:var(--display);font-weight:400;font-size:18px;display:block}
+.ad-note small{display:block;color:var(--ink-soft)}
+.ad-note-head{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
+.ad-note-head img{width:100%;border-radius:6px;box-shadow:4px 6px 0 rgba(35,48,94,.2)}
+.ad-pred{background:#F4EEFF;border:3px solid var(--purple);border-radius:10px;padding:8px 12px}
+.note-read{margin-top:14px;display:grid;gap:12px}
+.nr-sec{background:#fff;border:3px solid #E3D9BF;border-radius:12px;padding:12px 16px}
+.nr-sec h4{font-family:var(--display);font-size:20px;margin:0 0 8px}
+.nr-row{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:7px 0;border-top:1px dashed #E8DCC0;line-height:1.6}
+.nr-row:first-of-type{border-top:0}
+.nr-row>span{font-family:var(--display);color:var(--ink-soft);font-size:15px}
+.fb-comp{display:grid;gap:8px}
+.fb-stickers{display:flex;flex-wrap:wrap;gap:6px}
+.fb-stickers .chip{font-size:14px;padding:4px 10px}
+.fb-row{display:flex;align-items:center;gap:10px}
+.fb-row label{font-family:var(--display);display:flex;align-items:center;gap:6px}
+.fb-row .field{width:auto;padding:6px 10px}
+.fb-row .spacer{flex:1}
+.fb-list{display:grid;gap:8px;margin-top:10px}
+.fb-on{color:var(--purple-d);font-family:var(--display);margin-bottom:-4px}
+.fb-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:3px solid #E3D9BF;border-radius:12px;padding:10px 12px}
+.fb-item.praise{border-color:var(--gold);background:#FFFBEA}
+.fb-st{font-size:30px;line-height:1}
+.fb-b{flex:1;min-width:0}
+.fb-b p{margin:4px 0 0;white-space:pre-wrap}
+.fb-b small{color:var(--ink-soft)}
+.fb-bonus{color:var(--cape);font-weight:700}
+.note-fb{background:#FFFBEA;border:4px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 16px;display:grid;gap:8px}
+.note-fb>b{font-family:var(--display);font-size:18px}
+.praise-big{font-size:110px;line-height:1;animation:jump .9s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+.praise-list{display:grid;gap:8px;margin:12px auto 18px;max-width:460px;text-align:left}
+.praise-item{display:flex;gap:10px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px}
+.praise-item span{font-size:30px}
+.praise-item p{margin:2px 0 0}
+@media (max-width:900px){.ad-two{grid-template-columns:1fr}.nr-row{grid-template-columns:1fr}.ad-note-head{grid-template-columns:80px 1fr}}
+
 /* ---------- SHOP ---------- */
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
 .gift{position:relative;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:18px 16px 16px;text-align:center;box-shadow:0 6px 0 var(--ink);overflow:hidden}
@@ -570,6 +623,9 @@ table.log{width:100%;border-collapse:collapse;background:#fff;border:3px solid v
   <!-- SHOP -->
   <section id="view-shop" class="view hidden"></section>
 
+  <!-- ADMIN -->
+  <section id="view-admin" class="view hidden"></section>
+
   <!-- RECORDS -->
   <section id="view-records" class="view hidden"></section>
 </main>
@@ -689,6 +745,7 @@ function go(v,opt){
   if(v==='shelf')renderShelf();
   if(v==='shop')renderShop();
   if(v==='records')renderRecords();
+  if(v==='admin')renderAdmin();
 }
 $$('nav.tabs .btn').forEach(b=>b.onclick=()=>{sfx.click();go(b.dataset.view)});
 
@@ -863,6 +920,7 @@ function openBook(id){
    <h2>${esc(b.title)}</h2><div class="meta">${b.author?'지은이: '+esc(b.author)+' · ':''}출판사: ${esc(b.pub)}</div>
    ${open?journey:''}${body}
    ${L.lv===4&&open&&!n?'<p class="saved-tip">💡 중학생 형·누나들이 읽는 책이에요. 어떤 책을 읽을지 부모님과 함께 골라요.</p>':''}
+   ${bookFeedbackHTML(id)}
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${btns}${b.custom?'<button class="btn white sm" id="editBook">✏️ 책 정보 고치기</button>':''}</div></div></div>`);
   $('#editBook')&&($('#editBook').onclick=()=>openAddBook(id));
   $('#goNote')&&($('#goNote').onclick=()=>{closeModal();openNote(id)});
@@ -1005,6 +1063,7 @@ function renderNote(){
   const vbtns=isLit(b)?`<div class="variants"><p>질문 카드 고르기 (원하는 카드로 바꿀 수 있어요)</p>${'ABCDE'.split('').map(k=>`<button class="vcard" data-v="${k}" aria-pressed="${n.variant===k}">${VARIANTS[k].name}</button>`).join('')}</div>`:`<div class="variants"><p>${VARIANTS.N.name}로 지식 책을 탐험해요.</p></div>`;
   $('#view-note').innerHTML=`
    <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap"><button class="btn wood sm" id="backShelf">📚 책장으로 돌아가기</button><span class="saved-tip" id="savedTip">${n.status==='done'?'완성한 노트예요. 고친 뒤 다시 저장하면 늘어난 만큼 포인트를 더 받아요.':'쓰는 내용은 자동으로 저장돼요.'}</span></div>
+   ${bookFeedbackHTML(id)}
    <div class="note-wrap">
     <aside class="note-side"><img src="${b.img}" alt="${esc(b.title)} 표지"><div><h2>${esc(b.title)}</h2><p class="meta">${esc(b.pub)} · ${b.cat} ${b.grade==='중등'?'중학생':b.grade+'학년'}</p>${vbtns}</div></aside>
     <div>
@@ -1857,6 +1916,7 @@ function mergeStates(B,L,R){
   for(const r of (L.requests||[])){const x=reqs.get(r.id);if(!x||(x.status==='wait'&&r.status!=='wait'))reqs.set(r.id,r);}
   M.requests=[...reqs.values()];
   M.days=[...new Set([...(R.days||[]),...(L.days||[])])];
+  M.fbClaimed=[...new Set([...(R.fbClaimed||[]),...(L.fbClaimed||[])])];
   M.mapShown=Math.min(L.mapShown||0,R.mapShown||0);
   return M;
 }
@@ -1896,6 +1956,7 @@ async function pull(){
     const r=await rpc('rk_load',{p_token:SESSION.token});
     if(!r.ok){if(r.error==='auth')sessionExpired();return;}
     SESSION.role=r.role;SESSION.name=r.name;try{localStorage.setItem('rk-session',JSON.stringify(SESSION));}catch(e){}
+    if(SESSION.role!=='admin')$('nav.tabs [data-view=admin]')?.remove();
     const meta=getMeta();
     if(r.version>meta.base&&r.state){
       const localStr=JSON.stringify(S),baseStr=localStorage.getItem(baseKey());
@@ -1903,6 +1964,7 @@ async function pull(){
       else await push();
     }else await push();
     if(CL.status!=='off'&&CL.status!=='busy'&&JSON.stringify(S)===CL.lastStr)setStatus('ok','☁️ 저장됨');
+    loadFeedback();
   }catch(e){setStatus('off','📴 이 기기에 저장됨');}
 }
 // save() 할 때마다 클라우드 저장 예약
@@ -2015,9 +2077,163 @@ async function renderApprovals(box){
 /* ---- 시작 ---- */
 function cloudBoot(){
   const hud=$('.coin-box');if(hud&&!$('#syncPill')){const p=document.createElement('button');p.id='syncPill';p.className='sync-pill';p.onclick=()=>{if(SESSION)push().then(()=>toast(CL.status==='ok'?'클라우드에 저장돼 있어요.':'지금은 이 기기에 저장돼 있어요. 인터넷이 연결되면 올라가요.'));else showLogin();};hud.after(p);}
-  if(SESSION){setStatus('busy','☁️ 연결 중…');CL.lastStr=localStorage.getItem(baseKey());pull();}
+  if(SESSION){setStatus('busy','☁️ 연결 중…');CL.lastStr=localStorage.getItem(baseKey());adminBoot();pull();}
   else if(sessionStorage.getItem('rk-local')){setStatus('local','📱 이 기기만');}
   else{setStatus('local','📱 이 기기만');showLogin();}
+}
+
+/* ================= 관리자: 모든 기록 보기 + 칭찬/댓글 ================= */
+const STICKERS=[['💮','참 잘했어요'],['🌟','최고예요'],['🧠','생각이 깊어요'],['📝','꼼꼼하게 썼어요'],['💪','끝까지 해냈어요'],['🎨','표현이 멋져요'],['❤️','마음이 따뜻해요'],['🔍','질문이 좋아요']];
+const BONUS=[0,10,30,50,100];
+let FB=[]; // 내가 받은 댓글·칭찬
+const AD={members:[],cur:null};
+function timeAgo(t){if(!t)return '기록 없음';const s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return '방금';if(s<3600)return Math.floor(s/60)+'분 전';if(s<86400)return Math.floor(s/3600)+'시간 전';if(s<86400*30)return Math.floor(s/86400)+'일 전';return String(t).slice(0,10);}
+function findBook(id,st){return bookById(id)||(st?.custom||[]).find(b=>b.id===id)||{id,title:'(알 수 없는 책)',cat:'문학',grade:'3~4',img:makeCover('?','문학'),pub:''};}
+function noteReadHTML(b,n){
+  const d=n.data||{},sc=schema(b,n.variant||(b.cat==='문학'?'A':'N')),val=k=>esc((d[k]||'').trim());
+  const row=(l,v)=>v?`<div class="nr-row"><span>${esc(l)}</span><div>${v}</div></div>`:'';
+  return STEPS.map(st=>{let rows='';
+    for(const bl of sc[st.k]){
+      if(bl.t==='date')rows+=row('읽은 날',val('date'));
+      else if(bl.t==='area')rows+=row(bl.label,val(bl.k).replace(/\n/g,'<br>'));
+      else if(bl.t==='pair')rows+=row(bl.label,bl.items.map(([k,l])=>(d[k]||'').trim()?`<b>${esc(l)}</b> ${val(k)}`:'').filter(Boolean).join('<br>'));
+      else if(bl.t==='table3')rows+=row(bl.label,[0,1,2].map(i=>val(bl.k+i)).filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join('<br>'));
+      else if(bl.t==='chars')rows+=row(bl.label,[0,1,2].map(i=>(d['c'+i+'n']||'').trim()?`<b>${val('c'+i+'n')}</b> — ${val('c'+i+'t')}`:'').filter(Boolean).join('<br>'));
+      else if(bl.t==='vs')rows+=row(bl.label,[0,1,2].map(i=>(d['x'+i+'a']||'').trim()?`${val('x'+i+'a')} <b>VS</b> ${val('x'+i+'b')} : ${val('x'+i+'c')}`:'').filter(Boolean).join('<br>'));
+      else if(bl.t==='stars')rows+=row(bl.label,d.rating?'⭐'.repeat(d.rating):'');
+      else if(bl.t==='vocab')rows+=row('어휘 탐구',[0,1,2].map(i=>(d['v'+i+'w']||'').trim()?`<b>${val('v'+i+'w')}</b> · 짐작: ${val('v'+i+'g')||'-'} · 뜻: ${val('v'+i+'m')||'-'} · 비슷한 말: ${val('v'+i+'s')||'-'} · 반대말: ${val('v'+i+'a')||'-'} · 글짓기: ${val('v'+i+'x')||'-'}`:'').filter(Boolean).join('<br>'));
+    }
+    return `<section class="nr-sec"><h4>${st.icon} ${st.name}</h4>${rows||'<p class="saved-tip">아직 쓰지 않았어요</p>'}</section>`;}).join('');
+}
+function fbItemHTML(f,admin){
+  return `<div class="fb-item ${f.kind}"><span class="fb-st">${esc(f.sticker||'💬')}</span><div class="fb-b"><b>${esc(f.author_name||'관리자')}</b> <small>${timeAgo(f.created_at)}${f.bonus?` · <span class="fb-bonus">+${f.bonus}P</span>`:''}${admin?` · ${f.read_at?'읽음':'안 읽음'}`:''}</small><p>${esc(f.body||'')}</p></div>${admin?`<button class="btn white sm" data-fbdel="${f.id}" aria-label="지우기">🗑️</button>`:''}</div>`;
+}
+function composerHTML(){
+  return `<div class="fb-comp"><div class="fb-stickers">${STICKERS.map(([e,t])=>`<button type="button" class="chip" data-sk="${e} ${t}" aria-pressed="false">${e} ${t}</button>`).join('')}</div>
+    <textarea class="field" rows="2" placeholder="댓글을 써 주세요 (예: 등장인물 마음을 잘 찾았네! 다음엔 어휘도 하나 더 해 볼까?)"></textarea>
+    <div class="fb-row"><label>보너스 포인트 <select class="field fb-bonus-sel">${BONUS.map(b=>`<option value="${b}">${b?'+'+b+'P':'없음'}</option>`).join('')}</select></label><span class="spacer"></span><button class="btn red" data-send>💌 보내기</button></div><p class="saved-tip fb-msg"></p></div>`;
+}
+function wireComposer(root,memberId,bookId,after){
+  let sk='';
+  $$('[data-sk]',root).forEach(c=>c.onclick=()=>{sk=c.getAttribute('aria-pressed')==='true'?'':c.dataset.sk;$$('[data-sk]',root).forEach(x=>x.setAttribute('aria-pressed',x.dataset.sk===sk&&!!sk));});
+  $('[data-send]',root).onclick=async()=>{
+    const body=$('textarea',root).value.trim(),bonus=+$('.fb-bonus-sel',root).value;
+    if(!body&&!sk){$('.fb-msg',root).textContent='칭찬 스티커를 고르거나 댓글을 써 주세요.';return;}
+    const [emo,...rest]=sk.split(' ');
+    try{const r=await rpc('rk_admin_feedback',{p_token:SESSION.token,p_member:memberId,p_book:bookId||'',p_kind:sk?'praise':'comment',p_body:body||rest.join(' '),p_sticker:emo||'',p_bonus:bonus});
+      if(!r.ok){$('.fb-msg',root).textContent='보내지 못했어요.';return;}
+      sfx.coin();toast('보냈어요! 학생이 앱을 열면 바로 보여요.');after&&after();}
+    catch(e){$('.fb-msg',root).textContent='인터넷에 연결할 수 없어요.';}
+  };
+}
+async function renderAdmin(){
+  const sec=$('#view-admin');
+  sec.innerHTML=`<h1 class="view-title">👪 관리자 화면</h1><p class="view-sub">모든 회원의 독서 기록을 보고 칭찬과 댓글을 보낼 수 있어요.</p><div id="adPending"></div><div class="ad-grid" id="adGrid"><p class="saved-tip">불러오는 중…</p></div>`;
+  try{const r=await rpc('rk_admin_overview',{p_token:SESSION.token});
+    if(!r.ok){$('#adGrid').innerHTML='<p class="saved-tip">관리자 권한이 없어요.</p>';return;}
+    AD.members=r.members||[];
+    const pend=AD.members.filter(m=>m.status==='pending');
+    $('#adPending').innerHTML=pend.length?`<div class="panel ad-pend"><h3>✋ 가입 승인을 기다리는 회원 ${pend.length}명</h3><div id="adApprove"></div></div>`:'';
+    if(pend.length)renderApprovals($('#adApprove'));
+    const list=AD.members.filter(m=>m.status==='approved'&&m.id!==SESSION.member_id);
+    $('#adGrid').innerHTML=list.length?list.map(m=>`<button class="ad-card" data-m="${m.id}">
+      <span class="ad-ava">${esc(m.name.slice(-2))}</span><b>${esc(m.name)}</b><small>${m.grade?'초등 '+m.grade+'학년':''}${m.role==='admin'?' · 관리자':''}</small>
+      <span class="ad-stats"><span><b>${m.done}</b>노트</span><span><b>${m.drafts}</b>쓰는 중</span><span><b>${m.quests}</b>모험</span><span><b>${m.points}</b>P</span></span>
+      <small>마지막 기록 ${timeAgo(m.updated_at)} · 보낸 댓글 ${m.feedback}${m.unread?` (안 읽음 ${m.unread})`:''}</small></button>`).join(''):'<p class="saved-tip">아직 승인된 회원이 없어요.</p>';
+    $$('#adGrid .ad-card').forEach(c=>c.onclick=()=>renderAdminMember(c.dataset.m));
+  }catch(e){$('#adGrid').innerHTML='<p class="saved-tip">인터넷에 연결할 수 없어요.</p>';}
+}
+async function renderAdminMember(mid){
+  const sec=$('#view-admin');sec.innerHTML='<p class="saved-tip">불러오는 중…</p>';
+  let r;try{r=await rpc('rk_admin_state',{p_token:SESSION.token,p_member:mid});}catch(e){sec.innerHTML='<p class="saved-tip">인터넷에 연결할 수 없어요.</p>';return;}
+  if(!r.ok){sec.innerHTML='<p class="saved-tip">불러오지 못했어요.</p>';return;}
+  AD.cur={id:mid,...r};const st=r.state||{},notes=st.notes||{},fb=r.feedback||[];
+  const ids=Object.keys(notes).sort((a,b)=>{const x=notes[a],y=notes[b];return (y.status==='done')-(x.status==='done')||((y.doneAt||y.updated||0)-(x.doneAt||x.updated||0));});
+  const doneN=ids.filter(i=>notes[i].status==='done').length;
+  const lv=levelOf(st.earned||0);
+  sec.innerHTML=`<button class="btn wood sm" id="adBack">⬅ 회원 목록</button>
+   <h1 class="view-title" style="margin-top:12px">${esc(r.name)}의 독서 기록</h1>
+   <p class="view-sub">${r.grade?'초등 '+r.grade+'학년 · ':''}랭크 ${lv+1} ${TITLES[lv]} · 마지막 기록 ${timeAgo(r.updated_at)}</p>
+   <div class="stats"><div class="panel stat"><b>${doneN}</b>완성한 노트</div><div class="panel stat"><b>${ids.length-doneN}</b>쓰는 중</div><div class="panel stat"><b>${Object.values(st.quests||{}).filter(q=>q.cleared).length}</b>이야기 모험</div><div class="panel stat"><b>${(st.points||0).toLocaleString()}</b>지금 포인트</div></div>
+   <div class="ad-two">
+    <div><h2 class="view-title" style="font-size:26px">📒 노트</h2>
+     <div class="ad-notes">${ids.length?ids.map(id=>{const b=findBook(id,st),n=notes[id],cnt=fb.filter(f=>f.book_id===id).length;
+       return `<button class="ad-note" data-b="${esc(id)}"><img src="${esc(b.img)}" alt=""><div><b>${esc(b.title)}</b><small>${n.status==='done'?'✅ 완성':'✏️ 쓰는 중'} · ${esc(n.data?.date||'')} ${n.data?.rating?'· '+'⭐'.repeat(n.data.rating):''}</small><small>${cnt?`💬 댓글 ${cnt}개`:'아직 댓글 없음'}${st.quests?.[id]?.predict?' · 🔮 예측 있음':''}</small></div></button>`;}).join(''):'<p class="saved-tip">아직 쓴 노트가 없어요.</p>'}</div>
+     ${(st.requests||[]).length?`<h3 style="font-family:var(--display);margin-top:22px">🎁 선물 요청</h3>${st.requests.slice().reverse().map(q=>`<div class="req"><span class="e">${esc(q.emoji)}</span><div class="t">${esc(q.name)} <span class="saved-tip">${q.date} · ${q.cost}P</span></div><span class="status ${q.status}">${q.status==='wait'?'기다리는 중':q.status==='ok'?'받음':'거절'}</span></div>`).join('')}<p class="saved-tip">선물 허락은 ${esc(r.name)}의 기기에서 부모님 모드로 해요.</p>`:''}
+    </div>
+    <div class="panel"><h3>💌 ${esc(r.name)}에게 칭찬·댓글 보내기</h3><p class="saved-tip">특정 책이 아니라 전체 독서 활동에 대한 응원이에요.</p><div id="adCompAll">${composerHTML()}</div>
+      <h3 style="margin-top:18px">보낸 댓글 (${fb.length})</h3><div class="fb-list">${fb.length?fb.map(f=>`${f.book_id?`<small class="fb-on">《${esc(findBook(f.book_id,st).title)}》</small>`:''}${fbItemHTML(f,true)}`).join(''):'<p class="saved-tip">아직 보낸 댓글이 없어요.</p>'}</div></div>
+   </div>`;
+  $('#adBack').onclick=()=>renderAdmin();
+  wireComposer($('#adCompAll'),mid,null,()=>renderAdminMember(mid));
+  $$('#view-admin [data-fbdel]').forEach(b=>b.onclick=()=>delFeedback(b.dataset.fbdel,()=>renderAdminMember(mid)));
+  $$('#view-admin .ad-note').forEach(x=>x.onclick=()=>openAdminNote(x.dataset.b));
+}
+async function delFeedback(id,after){if(!confirm('이 댓글을 지울까요?'))return;try{await rpc('rk_admin_feedback_delete',{p_token:SESSION.token,p_id:id});toast('지웠어요.');after&&after();}catch(e){toast('인터넷에 연결할 수 없어요.');}}
+function openAdminNote(bid){
+  const C=AD.cur,st=C.state||{},n=st.notes[bid],b=findBook(bid,st),q=st.quests?.[bid],fb=(C.feedback||[]).filter(f=>f.book_id===bid);
+  const L=lvOf(b)||BLV[1];
+  modal(`<button class="close-x" data-close aria-label="닫기">✕</button>
+   <div class="ad-note-head"><img src="${esc(b.img)}" alt=""><div><span class="tag" style="background:${L.color}">Lv.${L.lv} ${L.name}</span><span class="tag" style="background:${CAT_COLOR[b.cat]||'#888'}">${b.cat}</span>
+    <h2 class="view-title" style="font-size:28px;margin:4px 0">${esc(b.title)}</h2><p class="saved-tip">${esc(C.name)} · ${n.status==='done'?`✅ ${esc(n.data?.date||'')} 완성 · ${n.awarded||0}P 받음`:'✏️ 아직 쓰는 중'}${q?.cleared?` · ⚔️ 모험 별 ${q.stars}개`:''}</p>
+    ${q?.predict?`<p class="ad-pred">🔮 모험 뒤 예측: “${esc(q.predict)}”</p>`:''}</div></div>
+   <div class="note-read">${noteReadHTML(b,n)}</div>
+   <div class="panel" style="margin-top:16px"><h3>💌 이 노트에 칭찬·댓글</h3><div id="adCompNote">${composerHTML()}</div>
+    <div class="fb-list">${fb.map(f=>fbItemHTML(f,true)).join('')}</div></div>`,'wide');
+  wireComposer($('#adCompNote'),C.id,bid,async()=>{await renderAdminMember(C.id);openAdminNote(bid);});
+  $$('#ov [data-fbdel]').forEach(x=>x.onclick=()=>delFeedback(x.dataset.fbdel,async()=>{await renderAdminMember(C.id);openAdminNote(bid);}));
+}
+
+/* ================= 학생: 우편함 + 칭찬 축하 ================= */
+async function loadFeedback(){
+  if(!SESSION)return;
+  try{const r=await rpc('rk_my_feedback',{p_token:SESSION.token});if(!r.ok)return;FB=r.feedback||[];}catch(e){return;}
+  updMailBadge();
+  const unread=FB.filter(f=>!f.read_at);
+  if(unread.length&&!busyView()&&!$('#praiseOk'))showPraise(unread);
+}
+function updMailBadge(){const b=$('#mailBtn');if(!b)return;const n=FB.filter(f=>!f.read_at).length;b.innerHTML=`💌${n?`<span class="mail-badge">${n}</span>`:''}`;b.title=n?`새 메시지 ${n}개`:'우편함';}
+function claimBonuses(list){
+  if(!Array.isArray(S.fbClaimed))S.fbClaimed=[];
+  let add=0;for(const f of list)if(f.bonus>0&&!S.fbClaimed.includes(f.id)){S.fbClaimed.push(f.id);add+=f.bonus;}
+  if(add){S.points+=add;S.earned+=add;save();renderHUD();}
+  return add;
+}
+function showPraise(list){
+  const add=claimBonuses(list);
+  const c=document.createElement('div');c.className='celebrate';c.setAttribute('role','dialog');c.setAttribute('aria-label','받은 칭찬');
+  const top=list.find(f=>f.sticker)||list[0];
+  c.innerHTML=`<div class="cele-card"><div class="rays"></div>
+    <div class="praise-big">${esc(top.sticker||'💌')}</div>
+    <div class="cele-title" style="font-size:clamp(30px,6vw,54px)">${list.some(f=>f.kind==='praise')?'칭찬이 도착했어요!':'댓글이 도착했어요!'}</div>
+    ${add?`<div class="cele-pts">+${add}P</div>`:''}
+    <div class="praise-list">${list.slice(0,5).map(f=>`<div class="praise-item"><span>${esc(f.sticker||'💬')}</span><div><b>${esc(f.author_name||'')}</b>${f.book_id?` <small>《${esc(findBook(f.book_id,S).title)}》</small>`:''}<p>${esc(f.body||'')}</p></div></div>`).join('')}${list.length>5?`<p style="color:#fff">그리고 ${list.length-5}개 더 — 💌 우편함에서 볼 수 있어요</p>`:''}</div>
+    <button class="btn big" id="praiseOk">고마워요! 💛</button></div>`;
+  document.body.appendChild(c);
+  sfx.fanfare();confettiRain(2200);burst(innerWidth/2,innerHeight/3,90);
+  $('#praiseOk').focus();
+  $('#praiseOk').onclick=async()=>{c.remove();await markRead(list.map(f=>f.id));};
+}
+async function markRead(ids){
+  try{await rpc('rk_feedback_read',{p_token:SESSION.token,p_ids:ids});}catch(e){}
+  FB.forEach(f=>{if(ids.includes(f.id)&&!f.read_at)f.read_at=new Date().toISOString();});updMailBadge();
+}
+function openMailbox(){
+  modal(`<button class="close-x" data-close aria-label="닫기">✕</button><h2 class="view-title" style="font-size:30px">💌 우편함</h2><p class="view-sub">받은 칭찬과 댓글이 모여 있어요.</p>
+   <div class="fb-list">${FB.length?FB.map(f=>`${f.book_id?`<small class="fb-on">《${esc(findBook(f.book_id,S).title)}》</small>`:''}${fbItemHTML(f,false)}`).join(''):'<p class="saved-tip">아직 받은 메시지가 없어요. 노트를 쓰면 칭찬이 올지도 몰라요!</p>'}</div>`);
+  const un=FB.filter(f=>!f.read_at);if(un.length){claimBonuses(un);markRead(un.map(f=>f.id));}
+}
+function bookFeedbackHTML(id){
+  const l=FB.filter(f=>f.book_id===id);if(!l.length)return '';
+  return `<div class="note-fb"><b>💬 받은 칭찬·댓글</b>${l.map(f=>fbItemHTML(f,false)).join('')}</div>`;
+}
+function adminBoot(){
+  if(!SESSION)return;
+  const hud=$('#syncPill');
+  if(hud&&!$('#mailBtn')){const m=document.createElement('button');m.id='mailBtn';m.className='mail-btn';m.onclick=()=>{sfx.click();openMailbox();};hud.after(m);updMailBadge();}
+  if(SESSION.role==='admin'&&!$('nav.tabs [data-view=admin]')){
+    const b=document.createElement('button');b.className='btn purple';b.dataset.view='admin';b.textContent='👪 관리';b.onclick=()=>{sfx.click();go('admin');};$('nav.tabs').appendChild(b);
+  }
 }
 
 /* ================= START ================= */

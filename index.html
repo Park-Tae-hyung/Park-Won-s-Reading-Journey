@@ -493,6 +493,9 @@ button.qchip:hover{background:var(--purple);color:#fff}
 .ab-links a{font-family:var(--display);text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;box-shadow:0 2px 0 var(--ink)}
 .ab-src{color:var(--teal-d)!important;font-family:var(--display)}
 /* ---------- SHOP ---------- */
+.gift-img{width:76px;height:76px;object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 4px 3px rgba(35,48,94,.25))}
+.gift-img.big{width:130px;height:130px}
+.gift-img.sm{width:34px;height:34px;filter:none}
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
 .gift{position:relative;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:18px 16px 16px;text-align:center;box-shadow:0 6px 0 var(--ink);overflow:hidden}
 .gift:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;transform:translateX(-50%);background:rgba(229,72,59,.12)}
@@ -1191,18 +1194,19 @@ function loop(){if(raf)return;(function f(){cx.clearRect(0,0,innerWidth,innerHei
   if(P.length)raf=requestAnimationFrame(f);else{raf=null;cx.clearRect(0,0,innerWidth,innerHeight);}})();}
 
 /* ================= SHOP ================= */
+function giftIcon(g,size=''){const u=String(g&&g.img||'');return /^(data:image\/|https:\/\/)/.test(u)?`<img class="gift-img ${size}" src="${esc(u)}" alt="${esc(g.name||'')}">`:esc(g&&g.emoji||'🎁');}
 let parentMode=false;
 function renderShop(){
   const sec=$('#view-shop');
   sec.innerHTML=`<h1 class="view-title">선물 가게</h1>
    <p class="view-sub">포인트를 모아서 부모님께 선물을 요청해요. 부모님이 허락하면 선물을 받을 수 있어요!</p>
    <div class="parent-bar">${parentMode?'<button class="btn purple sm" id="addGift">＋ 선물 추가</button><button class="btn white sm" id="adjPts">포인트 직접 주기·빼기</button><button class="btn white sm" id="chPin">비밀번호 바꾸기</button><button class="btn white sm" id="unlockAll">'+(S.unlockAll?'🔒 레벨 잠금 다시 켜기':'🔓 모든 레벨 잠금 풀기')+'</button><button class="btn red sm" id="exitParent">부모님 모드 끄기</button>':'<button class="btn white sm" id="parentBtn">🔒 부모님 모드</button>'}</div>
-   <div class="gifts">${S.gifts.map(g=>{const can=S.points>=g.cost;return `<div class="gift ${can?'can':''}"><div class="emoji">${esc(g.emoji)}</div><h3>${esc(g.name)}</h3><div class="cost">${g.cost.toLocaleString()}P</div>
+   <div class="gifts">${S.gifts.map(g=>{const can=S.points>=g.cost;return `<div class="gift ${can?'can':''}"><div class="emoji">${giftIcon(g)}</div><h3>${esc(g.name)}</h3><div class="cost">${g.cost.toLocaleString()}P</div>
      <div class="bar"><i style="width:${Math.min(100,S.points/g.cost*100)}%"></i></div>
      ${parentMode?`<button class="btn white sm" data-edit="${g.id}">고치기</button> <button class="btn red sm" data-del="${g.id}">지우기</button>`:
      can?`<button class="btn red" data-req="${g.id}">부모님께 요청하기</button>`:`<div class="saved-tip">${(g.cost-S.points).toLocaleString()}P 더 모으면 돼요</div>`}</div>`}).join('')}</div>
    ${parentMode&&SESSION?.role==='admin'?'<div class="requests" id="shopApprovals"></div>':''}
-   <div class="requests"><h2 class="view-title" style="font-size:28px">📮 요청함</h2>${S.requests.length?S.requests.slice().reverse().map(r=>`<div class="req"><span class="e">${esc(r.emoji)}</span><div class="t"><b>${esc(r.name)}</b><div class="saved-tip">${r.date} · ${r.cost.toLocaleString()}P</div></div>
+   <div class="requests"><h2 class="view-title" style="font-size:28px">📮 요청함</h2>${S.requests.length?S.requests.slice().reverse().map(r=>`<div class="req"><span class="e">${giftIcon(r,'sm')}</span><div class="t"><b>${esc(r.name)}</b><div class="saved-tip">${r.date} · ${r.cost.toLocaleString()}P</div></div>
      <span class="status ${r.status}">${r.status==='wait'?'기다리는 중':r.status==='ok'?'선물 받기 완료!':'다음에 하기로 해요 (포인트 돌려받음)'}</span>
      ${parentMode&&r.status==='wait'?`<button class="btn teal sm" data-ok="${r.id}">허락하기</button><button class="btn white sm" data-no="${r.id}">거절</button>`:''}</div>`).join(''):'<p class="saved-tip">아직 요청한 선물이 없어요. 포인트를 모아 첫 선물을 골라 보세요!</p>'}</div>`;
   $('#parentBtn')&&($('#parentBtn').onclick=askPin);
@@ -1220,10 +1224,10 @@ function renderShop(){
 }
 function requestGift(gid){
   const g=S.gifts.find(x=>x.id===gid);
-  modal(`<button class="close-x" data-close aria-label="닫기">✕</button><div style="text-align:center"><div style="font-size:80px">${esc(g.emoji)}</div><h2 class="view-title" style="font-size:30px">${esc(g.name)}</h2>
+  modal(`<button class="close-x" data-close aria-label="닫기">✕</button><div style="text-align:center"><div style="font-size:80px">${giftIcon(g,'big')}</div><h2 class="view-title" style="font-size:30px">${esc(g.name)}</h2>
    <p>${g.cost.toLocaleString()}P를 쓰고 부모님께 요청할까요?<br>부모님이 허락하지 않으면 포인트는 돌아와요.</p>
    <button class="btn red big" id="doReq">🎁 요청 보내기</button></div>`);
-  $('#doReq').onclick=()=>{if(S.points<g.cost)return;S.points-=g.cost;S.requests.push({id:'r'+Date.now(),giftId:g.id,emoji:g.emoji,name:g.name,cost:g.cost,status:'wait',date:today()});save();closeModal();renderHUD();renderShop();sfx.coin();confettiRain(1200);toast('부모님께 요청을 보냈어요! 부모님께 화면을 보여 드리세요.');};
+  $('#doReq').onclick=()=>{if(S.points<g.cost)return;S.points-=g.cost;S.requests.push({id:'r'+Date.now(),giftId:g.id,emoji:g.emoji,img:g.img||'',name:g.name,cost:g.cost,status:'wait',date:today()});save();closeModal();renderHUD();renderShop();sfx.coin();confettiRain(1200);toast('부모님께 요청을 보냈어요! 부모님께 화면을 보여 드리세요.');};
 }
 function askPin(){
   modal(`<button class="close-x" data-close aria-label="닫기">✕</button><h2 class="view-title" style="font-size:28px">🔒 부모님 모드</h2><p>부모님 비밀번호 4자리를 입력해 주세요. (처음 비밀번호: 0000)</p>
@@ -2202,7 +2206,7 @@ async function renderAdminMember(mid){
     <div><h2 class="view-title" style="font-size:26px">📒 노트</h2>
      <div class="ad-notes">${ids.length?ids.map(id=>{const b=findBook(id,st),n=notes[id],cnt=fb.filter(f=>f.book_id===id).length;
        return `<button class="ad-note" data-b="${esc(id)}"><img src="${esc(b.img)}" alt=""><div><b>${esc(b.title)}</b><small>${n.status==='done'?'✅ 완성':'✏️ 쓰는 중'} · ${esc(n.data?.date||'')} ${n.data?.rating?'· '+'⭐'.repeat(n.data.rating):''}</small><small>${cnt?`💬 댓글 ${cnt}개`:'아직 댓글 없음'}${st.quests?.[id]?.predict?' · 🔮 예측 있음':''}</small></div></button>`;}).join(''):'<p class="saved-tip">아직 쓴 노트가 없어요.</p>'}</div>
-     ${(st.requests||[]).length?`<h3 style="font-family:var(--display);margin-top:22px">🎁 선물 요청</h3>${st.requests.slice().reverse().map(q=>`<div class="req"><span class="e">${esc(q.emoji)}</span><div class="t">${esc(q.name)} <span class="saved-tip">${q.date} · ${q.cost}P</span></div><span class="status ${q.status}">${q.status==='wait'?'기다리는 중':q.status==='ok'?'받음':'거절'}</span></div>`).join('')}<p class="saved-tip">선물 허락은 ${esc(r.name)}의 기기에서 부모님 모드로 해요.</p>`:''}
+     ${(st.requests||[]).length?`<h3 style="font-family:var(--display);margin-top:22px">🎁 선물 요청</h3>${st.requests.slice().reverse().map(q=>`<div class="req"><span class="e">${giftIcon(q,'sm')}</span><div class="t">${esc(q.name)} <span class="saved-tip">${q.date} · ${q.cost}P</span></div><span class="status ${q.status}">${q.status==='wait'?'기다리는 중':q.status==='ok'?'받음':'거절'}</span></div>`).join('')}<p class="saved-tip">선물 허락은 ${esc(r.name)}의 기기에서 부모님 모드로 해요.</p>`:''}
     </div>
     <div class="panel"><h3>💌 ${esc(r.name)}에게 칭찬·댓글 보내기</h3><p class="saved-tip">특정 책이 아니라 전체 독서 활동에 대한 응원이에요.</p><div id="adCompAll">${composerHTML()}</div>
       <h3 style="margin-top:18px">보낸 댓글 (${fb.length})</h3><div class="fb-list">${fb.length?fb.map(f=>`${f.book_id?`<small class="fb-on">《${esc(findBook(f.book_id,st).title)}》</small>`:''}${fbItemHTML(f,true)}`).join(''):'<p class="saved-tip">아직 보낸 댓글이 없어요.</p>'}</div></div>

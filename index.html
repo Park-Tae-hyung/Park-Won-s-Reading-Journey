@@ -487,6 +487,11 @@ button.qchip:hover{background:var(--purple);color:#fff}
 .praise-item p{margin:2px 0 0}
 @media (max-width:900px){.ad-two{grid-template-columns:1fr}.nr-row{grid-template-columns:1fr}.ad-note-head{grid-template-columns:80px 1fr}}
 
+.book-desc{background:#fff;border:3px solid #E3D9BF;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.6;margin:0 0 12px}
+.ab-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px;font-size:14px}
+.ab-links span{color:var(--ink-soft)}
+.ab-links a{font-family:var(--display);text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;box-shadow:0 2px 0 var(--ink)}
+.ab-src{color:var(--teal-d)!important;font-family:var(--display)}
 /* ---------- SHOP ---------- */
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
 .gift{position:relative;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:18px 16px 16px;text-align:center;box-shadow:0 6px 0 var(--ink);overflow:hidden}
@@ -918,6 +923,9 @@ function openBook(id){
    <div class="book-detail"><img src="${b.img}" alt="${esc(b.title)} 표지" style="${open?'':'filter:grayscale(.7)'}">
    <div><span class="tag" style="background:${L.color}">Lv.${L.lv} ${L.emoji} ${L.name}</span><span class="tag" style="background:${CAT_COLOR[b.cat]}">${b.cat}</span><span class="tag" style="background:var(--ink)">${b.custom?'📚 내가 추가한 책':(b.grade==='중등'?'중학생':b.grade+'학년')+' '+b.no+'번'}</span>
    <h2>${esc(b.title)}</h2><div class="meta">${b.author?'지은이: '+esc(b.author)+' · ':''}출판사: ${esc(b.pub)}</div>
+   ${b.custom&&(b.date||b.isbn)?`<div class="meta" style="margin-top:-10px">${b.date?'출간: '+esc(b.date):''}${b.date&&b.isbn?' · ':''}${b.isbn?'ISBN '+esc(b.isbn):''}</div>`:''}
+   ${b.custom&&b.desc?`<p class="book-desc">📖 ${esc(b.desc.slice(0,220))}${b.desc.length>220?'…':''}</p>`:''}
+   ${b.custom?linksHTML(storeLinks(b.isbn||b.title)):''}
    ${open?journey:''}${body}
    ${L.lv===4&&open&&!n?'<p class="saved-tip">💡 중학생 형·누나들이 읽는 책이에요. 어떤 책을 읽을지 부모님과 함께 골라요.</p>':''}
    ${bookFeedbackHTML(id)}
@@ -1273,7 +1281,7 @@ function renderRecords(){
        <label><input type="checkbox" id="setSound" ${S.sound?'checked':''}> 효과음 켜기</label><label><input type="checkbox" id="setTouch" ${S.touch?'checked':''}> 화면 조작 버튼 보이기 (태블릿·터치 화면)</label>
        <p><button class="btn teal sm" id="setSave">설정 저장</button></p></div>
      <div class="panel"><h3>🔍 표지 검색 설정 <small style="font-family:var(--body);font-size:14px;color:var(--ink-soft)">(부모님용)</small></h3>
-       <p class="saved-tip">새 책을 추가할 때 표지를 찾는 방법이에요. 키가 없어도 구글·오픈라이브러리에서 먼저 찾아보지만, 한국 책은 <b>카카오 책 검색</b>이 가장 잘 찾아요.</p>
+       <p class="saved-tip">${SESSION?'✅ 로그인 중에는 서버(Supabase)에 저장된 카카오·구글 키로 표지를 자동으로 찾아요. 아래 칸은 로그인 없이 쓸 때만 필요해요.':'새 책을 추가할 때 표지를 찾는 방법이에요. 로그인하면 서버의 키로 자동 검색돼요. 로그인 없이 쓸 때는 아래에 키를 넣어 주세요.'}</p>
        <label for="setKakao">카카오 REST API 키</label><input class="field" id="setKakao" type="password" autocomplete="off" value="${esc(S.kakaoKey||'')}" placeholder="developers.kakao.com → 내 애플리케이션 → 앱 키" style="margin-bottom:8px">
        <label for="setGoogle">구글 북스 API 키 (선택)</label><input class="field" id="setGoogle" type="password" autocomplete="off" value="${esc(S.googleKey||'')}" placeholder="없어도 돼요" style="margin-bottom:8px">
        <p><button class="btn teal sm" id="keySave">키 저장</button> <button class="btn white sm" id="keyTest">검색 시험해 보기</button></p><p class="saved-tip" id="keyMsg">${SESSION?'키는 내 계정 기록과 함께 저장돼서 다른 기기에서도 다시 넣을 필요가 없어요. 백업 파일에는 들어가지 않아요.':'키는 이 컴퓨터에만 저장되고, 백업 파일에는 들어가지 않아요.'}</p></div>
@@ -1747,10 +1755,30 @@ function questResult(predict){
 /* ================= MY BOOKS (custom books) ================= */
 if(!Array.isArray(S.custom))S.custom=[];
 const CUSTOM_Q={과학:['🔬','👾','forest'],사회:['🗺️','👾','town'],문학:['📖','👻','castle']};
+const THEME_KW=[
+  [/마당|농장|양계장|암탉|병아리|시골|목장/,'forest','🌾','🦊'],
+  [/우주|행성|로켓|은하|우주인|별자리/,'space','🪐','☄️'],[/바다|물고기|고래|상어|해적|파도|바닷속/,'sea','🐚','🦈'],
+  [/사막|낙타|모래/,'desert','🌵','🦂'],[/겨울|북극|남극|얼음|펭귄|눈사람|썰매/,'snow','❄️','⛄'],
+  [/공룡|화석|동굴|보석/,'cave','🦴','🦖'],[/왕국|공주|왕자|임금|기사|마법|마녀|드래곤/,'castle','✨','🧙'],
+  [/귀신|유령|어둠|괴물|도깨비|몬스터|한밤/,'night','🔦','👻'],[/하늘|구름|비행|바람|풍선/,'sky','☁️','🌪️'],
+  [/숲|나무|곤충|정글|꽃|식물|동물/,'forest','🌳','🐛'],[/학교|교실|친구|선생님|마을|도시|가족|시장|경제/,'town','✏️','👾']];
+const ITEM_KW=[[/암탉|병아리|닭/,'🥚','암탉'],[/여우/,'🦊','여우'],[/고양이/,'🐱','고양이'],[/강아지/,'🐶','강아지'],[/곰/,'🍯','곰'],[/토끼/,'🥕','토끼'],
+  [/돼지/,'🐷','돼지'],[/생쥐|쥐/,'🧀','생쥐'],[/애벌레|나비/,'🦋','애벌레'],[/빵/,'🍞','빵'],[/고래/,'🐋','고래'],[/공룡/,'🦴','공룡'],[/로봇/,'🔩','로봇'],
+  [/꽃/,'🌸','꽃'],[/별/,'⭐','별'],[/도서관|책/,'📚','책'],[/돈|경제|시장/,'🪙','돈'],[/요리|음식/,'🍙','음식'],[/편지/,'✉️','편지'],[/마법/,'✨','마법'],
+  [/똥/,'💩','똥'],[/사과/,'🍎','사과'],[/구름/,'☁️','구름'],[/우주/,'🪐','우주'],[/바다/,'🐚','바다'],[/나무/,'🌳','나무']];
 function genQuest(b){
   const c=CUSTOM_Q[b.cat]||CUSTOM_Q['문학'];
-  return [c[0],c[1],c[2],`《${b.title}》 나라에 수수께끼 안개가 끼었어요! ${c[0]}을(를) 모으며 이야기의 문을 찾아가요.`,
-    `제목 《${b.title}》에는 어떤 뜻이 숨어 있을까?`,'표지에서 가장 눈에 띄는 것은 무엇일까?','이 책을 다 읽으면 나는 무엇을 새로 알게 될까?'];
+  const t=b.title||'',all=t+' '+(b.desc||'');
+  const th=THEME_KW.find(k=>k[0].test(t))||THEME_KW.find(k=>k[0].test(all));
+  const it=ITEM_KW.find(k=>k[0].test(t))||ITEM_KW.find(k=>k[0].test(b.desc||''));
+  const bg=th?th[1]:c[2],item=it?it[1]:(th?th[2]:c[0]),enemy=th?th[3]:c[1];
+  let snip=String(b.desc||'').replace(/\s+/g,' ').trim();
+  snip=snip.split(/(?<=[.!?。])\s/)[0]||snip;if(snip.length>48)snip=snip.slice(0,48)+'…';
+  const hook=snip?`《${t}》 나라에 안개가 끼었어요! 책 소개에는 이런 말이 있대요. “${snip}” ${item}을(를) 모으며 이야기의 문을 찾아가요.`
+                 :`《${t}》 나라에 수수께끼 안개가 끼었어요! ${item}을(를) 모으며 이야기의 문을 찾아가요.`;
+  const q2=it?`‘${it[2]}’과(와) 관련해서 이야기에 어떤 일이 일어날까?`:'표지에서 가장 눈에 띄는 것은 무엇일까?';
+  const q3=b.cat==='문학'?'주인공은 이야기 끝에서 어떻게 달라질까?':'이 책을 읽고 새로 알게 될 것은 무엇일까?';
+  return [item,enemy,bg,hook,`제목 《${t}》에는 어떤 뜻이 숨어 있을까?`,q2,q3];
 }
 function registerCustom(b){if(!b.img)b.img=makeCover(b.title,b.cat);if(!BOOKS.includes(b))BOOKS.push(b);QUESTS[b.id]=genQuest(b);}
 const COVER_COL={과학:['#2FA36B','#1E6E48'],사회:['#F08A24','#A9560D'],문학:['#8A5CF6','#5B32C2']};
@@ -1771,13 +1799,22 @@ ${L.map((t,i)=>`<text x="155" y="${180+i*(fs+10)-(L.length-1)*(fs+10)/2+40}" fon
 // 표지 주소가 깨지면 자동 표지로 바꿔요
 document.addEventListener('error',e=>{
   const t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.fb)return;
-  const src=t.getAttribute('src');const b=BOOKS.find(x=>x.custom&&x.img===src);
-  if(b){t.dataset.fb='1';t.src=makeCover(b.title,b.cat);}
+  const src=t.getAttribute('src');const b=BOOKS.find(x=>x.custom&&(x.img===src||x.thumb===src));
+  if(!b)return;
+  if(b.thumb&&src!==b.thumb){t.src=b.thumb;return;}
+  t.dataset.fb='1';t.src=makeCover(b.title,b.cat);
 },true);
 
 async function searchCovers(q){
   const res=[],errs=[];
   const push=o=>{if(!res.some(r=>r.title===o.title&&r.pub===o.pub))res.push(o);};
+  if(typeof SESSION!=='undefined'&&SESSION){
+    try{const r=await fetch(SB_URL+'/functions/v1/rk-book-search',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({token:SESSION.token,q})});
+      const j=await r.json();
+      if(j.ok&&(j.results||[]).length)return {res:j.results.slice(0,12),errs:j.errs||[],links:j.links,sources:j.sources};
+      if(!j.ok)errs.push(j.error==='auth'?'로그인이 끝나서 서버 검색을 못 했어요':'서버 검색 오류');}
+    catch(e){errs.push('서버 검색에 연결하지 못했어요');}
+  }
   if(S.kakaoKey){
     try{const r=await fetch('https://dapi.kakao.com/v3/search/book?size=15&query='+encodeURIComponent(q),{headers:{Authorization:'KakaoAK '+S.kakaoKey.trim()}});
       if(r.ok){const j=await r.json();(j.documents||[]).forEach(d=>push({title:d.title,author:(d.authors||[]).join(', '),pub:d.publisher||'',img:d.thumbnail||'',src:'카카오'}));}
@@ -1797,8 +1834,10 @@ async function searchCovers(q){
     catch(e){errs.push('오픈라이브러리에 연결하지 못했어요');}
   }
   res.sort((a,b)=>(!!b.img)-(!!a.img));
-  return {res:res.slice(0,12),errs};
+  return {res:res.slice(0,12),errs,links:storeLinks(q)};
 }
+function storeLinks(q){const e=encodeURIComponent(q);return {kyobo:'https://search.kyobobook.co.kr/search?keyword='+e,aladin:'https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord='+e,yp:'https://www.ypbooks.co.kr/search/search?query='+e};}
+function linksHTML(L){return L?`<div class="ab-links"><span>서점에서 직접 확인:</span><a href="${esc(L.kyobo)}" target="_blank" rel="noopener">교보문고</a><a href="${esc(L.aladin)}" target="_blank" rel="noopener">알라딘</a><a href="${esc(L.yp)}" target="_blank" rel="noopener">영풍문고</a></div>`:'';}
 function resizePhoto(file){
   return new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
     const sc=Math.min(1,320/im.height,240/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
@@ -1806,7 +1845,7 @@ function resizePhoto(file){
 }
 function openAddBook(editId){
   const ed=editId?bookById(editId):null;
-  const st={title:ed?.title||'',author:ed?.author||'',pub:ed?.pub||'',img:ed?.img||'',cat:ed?.cat||'문학',lv:ed?lvOf(ed).lv:bandIdx(S.grade)+1,auto:ed?(!ed.img||ed.img.startsWith('data:image/svg')):true};
+  const st={title:ed?.title||'',author:ed?.author||'',pub:ed?.pub||'',img:ed?.img||'',thumb:ed?.thumb||'',desc:ed?.desc||'',isbn:ed?.isbn||'',date:ed?.date||'',cat:ed?.cat||'문학',lv:ed?lvOf(ed).lv:bandIdx(S.grade)+1,auto:ed?(!ed.img||ed.img.startsWith('data:image/svg')):true};
   modal(`<button class="close-x" data-close aria-label="닫기">✕</button>
    <h2 class="view-title" style="font-size:30px">${ed?'✏️ 책 정보 고치기':'📚 새 책 추가하기'}</h2>
    <p class="view-sub" style="margin-bottom:12px">목록에 없는 책도 제목만 넣으면 표지를 찾아 책장에 꽂아 줘요.</p>
@@ -1824,7 +1863,7 @@ function openAddBook(editId){
    </div>
    <p class="saved-tip" id="abMsg"></p>
    <div class="s-btns">${ed?'<button class="btn white" id="abDel">🗑️ 이 책 빼기</button>':''}<button class="btn red big" id="abSave">${ed?'💾 고친 내용 저장':'📚 책장에 꽂기'}</button></div>
-   ${S.kakaoKey?'':'<p class="saved-tip">💡 한국 책 표지를 더 잘 찾으려면 부모님이 <b>내 기록 → 표지 검색 설정</b>에 카카오 키를 넣어 주세요.</p>'}`,'wide');
+   ${(typeof SESSION!=='undefined'&&SESSION)||S.kakaoKey?'':'<p class="saved-tip">💡 로그인하면 카카오·구글 책 검색으로 표지를 자동으로 찾아 줘요.</p>'}`,'wide');
   const img=$('#abImg');
   const prev=()=>{img.dataset.fb='';img.src=st.img&&!st.auto?st.img:makeCover($('#abTitle').value.trim()||'내 책',st.cat);
     const V=BLV[st.lv-1];$('#abLvTip').textContent=`${V.band==='중등'?'중학생':V.band+'학년'} 책 정도 · 노트 ${V.base}P부터, 지도 ${V.steps}칸 전진`;};
@@ -1835,23 +1874,27 @@ function openAddBook(editId){
   $$('#abCat .chip').forEach(c=>c.onclick=()=>{st.cat=c.dataset.v;$$('#abCat .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));prev();});
   $$('#abLv .chip').forEach(c=>c.onclick=()=>{st.lv=+c.dataset.v;$$('#abLv .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));prev();});
   $('#abAuto').onclick=()=>{st.auto=true;st.img='';prev();};
-  $('#abFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{st.img=await resizePhoto(f);st.auto=false;prev();$('#abMsg').textContent='📷 표지 사진을 넣었어요!';}catch(err){$('#abMsg').textContent='사진을 읽지 못했어요. 다른 사진을 골라 주세요.';}};
+  $('#abFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{st.img=await resizePhoto(f);st.thumb='';st.auto=false;prev();$('#abMsg').textContent='📷 표지 사진을 넣었어요!';}catch(err){$('#abMsg').textContent='사진을 읽지 못했어요. 다른 사진을 골라 주세요.';}};
   $('#abSearch').onclick=async()=>{
     const q=$('#abTitle').value.trim();if(!q){$('#abMsg').textContent='먼저 책 제목을 써 주세요.';return;}
     const box=$('#abResults');box.innerHTML='<p class="saved-tip">🔍 표지를 찾는 중...</p>';
-    const {res,errs}=await searchCovers(q);
-    if(!res.length){box.innerHTML=`<div class="checklist" style="border-color:var(--gold);background:#FFF8E1"><b>표지를 찾지 못했어요.</b> 제목을 조금 바꿔 다시 찾아보거나, 📷 표지 사진을 올리거나, 그대로 꽂으면 🎨 기본 표지를 만들어 줘요.${errs.length?`<br><small>(${errs.join(' · ')})</small>`:''}</div>`;return;}
-    box.innerHTML=`<p class="sublabel">맞는 책을 골라요 (${res.length}권 찾음)</p><div class="ab-results">${res.map((r,i)=>`<button class="ab-res" data-i="${i}">${r.img?`<img src="${esc(r.img)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:'📕'}))">`:'<span class="noimg">📕</span>'}<b>${esc(r.title)}</b><small>${esc(r.author)}${r.pub?' · '+esc(r.pub):''}</small></button>`).join('')}</div>`;
+    const {res,errs,links}=await searchCovers(q);
+    if(!res.length){box.innerHTML=`<div class="checklist" style="border-color:var(--gold);background:#FFF8E1"><b>표지를 찾지 못했어요.</b> 제목을 조금 바꿔 다시 찾아보거나, 📷 표지 사진을 올리거나, 그대로 꽂으면 🎨 기본 표지를 만들어 줘요.${errs.length?`<br><small>(${errs.join(' · ')})</small>`:''}</div>${linksHTML(links||storeLinks(q))}`;return;}
+    box.innerHTML=`<p class="sublabel">맞는 책을 골라요 (${res.length}권 찾음)</p><div class="ab-results">${res.map((r,i)=>`<button class="ab-res" data-i="${i}">${r.img?`<img src="${esc(r.thumb||r.img)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:'📕'}))">`:'<span class="noimg">📕</span>'}<b>${esc(r.title)}</b><small>${esc(r.author)}${r.pub?' · '+esc(r.pub):''}</small><small class="ab-src">${esc(r.src||'')}${r.also?' + '+esc(r.also)+' 소개':''}${r.date?' · '+esc(String(r.date).slice(0,4))+'년':''}${r.ebook?' · 전자책':''}</small></button>`).join('')}</div>${linksHTML(links||storeLinks(q))}<div id="abDesc"></div>`;
     $$('#abResults .ab-res').forEach(x=>x.onclick=()=>{const r=res[+x.dataset.i];$('#abTitle').value=r.title;$('#abAuthor').value=r.author;$('#abPub').value=r.pub;
-      if(r.img){st.img=r.img;st.auto=false;}else{st.auto=true;st.img='';}
+      if(r.img){st.img=r.img;st.thumb=r.thumb||'';st.auto=false;}else{st.auto=true;st.img='';st.thumb='';}
+      st.desc=r.desc||'';st.isbn=r.isbn||'';st.date=r.date||'';
+      $('#abDesc').innerHTML=r.desc?`<div class="book-desc"><b>📖 책 소개</b> ${esc(r.desc.slice(0,220))}${r.desc.length>220?'…':''}</div>`:'<p class="saved-tip">이 책은 소개글이 없어요. 그래도 꽂을 수 있어요.</p>';
+      if(r.cat){st.cat=r.cat;$$('#abCat .chip').forEach(y=>y.setAttribute('aria-pressed',y.dataset.v===st.cat));}
       $$('#abResults .ab-res').forEach(y=>y.classList.toggle('sel',y===x));prev();sfx.click();});
   };
   $('#abSave').onclick=()=>{
     const title=$('#abTitle').value.trim();if(!title){$('#abMsg').textContent='책 제목을 써 주세요.';$('#abTitle').focus();return;}
     if(!ed&&BOOKS.some(b=>b.title.replace(/\s/g,'')===title.replace(/\s/g,''))){$('#abMsg').textContent='이미 책장에 있는 책이에요! 책장에서 찾아보세요.';return;}
     const band=BLV[st.lv-1].band, img=st.auto?makeCover(title,st.cat):st.img;
-    if(ed){Object.assign(ed,{title,author:$('#abAuthor').value.trim(),pub:$('#abPub').value.trim()||'-',img,cat:st.cat,grade:band});QUESTS[ed.id]=genQuest(ed);}
-    else{const b={id:'my-'+Date.now(),cat:st.cat,grade:band,no:S.custom.length+1,title,author:$('#abAuthor').value.trim(),pub:$('#abPub').value.trim()||'-',img,w:3,h:4,custom:true,added:today()};
+    const extra={thumb:st.auto?'':(st.thumb||''),desc:(st.desc||'').slice(0,400),isbn:st.isbn||'',date:st.date||''};
+    if(ed){Object.assign(ed,{title,author:$('#abAuthor').value.trim(),pub:$('#abPub').value.trim()||'-',img,cat:st.cat,grade:band},extra);QUESTS[ed.id]=genQuest(ed);}
+    else{const b={id:'my-'+Date.now(),cat:st.cat,grade:band,no:S.custom.length+1,title,author:$('#abAuthor').value.trim(),pub:$('#abPub').value.trim()||'-',img,w:3,h:4,custom:true,added:today(),...extra};
       S.custom.push(b);registerCustom(b);}
     try{localStorage.setItem(KEY,JSON.stringify(S));}catch(err){$('#abMsg').textContent='저장 공간이 꽉 찼어요. 사진 대신 기본 표지로 꽂아 주세요.';return;}
     closeModal();sfx.coin();confettiRain(900);toast(ed?'책 정보를 고쳤어요!':`《${title}》을(를) 책장에 꽂았어요!`);
